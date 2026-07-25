@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modern animated login page">
+  <title>Login | Welcome Back</title>
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated gradient background -->
+  <div class="background" aria-hidden="true">
+    <!-- Floating decorative shapes -->
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+    <span class="shape shape-4"></span>
+    <span class="shape shape-5"></span>
+  </div>
+
+  <main class="page-wrapper">
+    <!-- Glassmorphism login card -->
+    <section class="login-card" aria-labelledby="login-heading">
+
+      <!-- Brand / header -->
+      <header class="card-header">
+        <div class="logo" aria-hidden="true">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h1 id="login-heading">Welcome Back</h1>
+        <p class="subtitle">Sign in to continue to your account</p>
+      </header>
+
+      <!-- Login form -->
+      <form id="loginForm" class="login-form" novalidate>
+
+        <!-- Email field -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope input-icon" aria-hidden="true"></i>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+          <span class="error-message" id="emailError" role="alert"></span>
+        </div>
+
+        <!-- Password field -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+            >
+            <button
+              type="button"
+              class="toggle-password"
+              id="togglePassword"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span class="error-message" id="passwordError" role="alert"></span>
+        </div>
+
+        <!-- Remember me & forgot password -->
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" name="rememberMe">
+            <span class="checkbox-custom" aria-hidden="true"></span>
+            Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-loader" aria-hidden="true">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+          </span>
+        </button>
+
+      </form>
+
+      <!-- Footer -->
+      <footer class="card-footer">
+        <p>Don't have an account? <a href="#">Create one</a></p>
+      </footer>
+
+    </section>
+
+    <!-- Success overlay -->
+    <div class="success-overlay" id="successOverlay" aria-hidden="true" role="dialog" aria-labelledby="successTitle">
+      <div class="success-content">
+        <div class="success-icon">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+        </div>
+        <h2 id="successTitle">Login Successful!</h2>
+        <p>Redirecting you to your dashboard…</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
